@@ -1,121 +1,102 @@
 ![Banner](banner.png)
 
-A short, hands-on introduction to C# for students with no programming
-background. Five small example files, each teaching one idea, that build toward
-a capstone project: a working console game of **Blackjack**.
+# C&P Primers: C#, Building Blackjack
 
-## Who this is for
+In this primer, students build a working terminal Blackjack game in C#, one piece at a time. Each step adds a single new idea to a program that already works. By the end, they've used arrays, lists, records, classes, enums, tuples and switch expressions, each for a real reason, and they have a game they can play and share.
 
-Anyone starting a course that uses C# — or anyone wanting a fast, practical
-refresher in the first weeks of term. It assumes you have never written a line
-of code. If you already know another language, you can move quickly.
-
-## Setting up
-
-C# runs on the .NET SDK. Install **.NET 10 or newer** from
-[dotnet.microsoft.com/download](https://dotnet.microsoft.com/download). Check
-it's there by opening a terminal and running:
+## What's in the folder
 
 ```
-dotnet --version
+csharp-primer-blackjack/
+├── README.md                             ← this file
+├── LICENSE
+├── session/                              ← what we build together, live
+│   ├── step01_draw_a_card.cs             two random cards
+│   ├── step02_deck.cs                    a real 52-card deck, shuffled
+│   ├── step03_hand_value.cs              scoring a hand; Aces as 11 or 1
+│   ├── step04_player_turn.cs             hit or stand
+│   ├── step05_dealer_turn.cs             the dealer plays; who wins
+│   ├── step06_classes.cs                 Deck and Hand classes; play again
+│   ├── step07_betting.cs                 chips, bets and payouts
+│   └── step08_blackjack.cs               the finished game
+└── reference/                            ← for students to read on their own
+    ├── ref01_basics_and_io.cs            types, var, conversions, interpolation, input
+    ├── ref02_control_flow.cs             if/else, switch, loops, break/continue
+    ├── ref03_methods.cs                  parameters, return, tuples, out, params, ref
+    ├── ref04_collections.cs              arrays, List<T>, Dictionary, HashSet, LINQ
+    └── ref05_classes_records_enums.cs    classes, properties, static, records, enums, null
 ```
 
-If that prints `10.` or higher, you're ready. An editor such as Visual Studio
-Code (with the C# Dev Kit extension) or Visual Studio makes editing easier, but
-any text editor works.
+**Session files** are complete programs. Each one runs on its own, and each is the previous step plus one new idea. New code is marked with `---- NEW IN STEP N ----` or `CHANGED IN STEP N` comments, so students can see exactly what changed, and anyone who falls behind can jump in by opening the next file.
 
-## The files
+**Reference files** are not taught during the session. They cover the C# basics the build relies on, so the session can stay focused on the game. Point students to them when a question is about syntax rather than the game ("what does `out int bet` mean?" → ref03, section 3). Each one runs, and a couple of sections ask for input so students can try things.
 
-| File | Topic | What you'll be able to do |
-|---|---|---|
-| `Ex1.cs` | Basics | Print output, declare typed variables, interpolate strings |
-| `Ex2.cs` | Decisions | Parse input to numbers; branch with `if` and `switch` |
-| `Ex3.cs` | Loops | Repeat work with `for`, `foreach`, and `while` |
-| `Ex4.cs` | Methods and classes | Write methods and build your own class |
-| `Ex5.cs` | Collections | Store data in a `List<T>` and a `Dictionary<TKey,TValue>` |
-| `Proj.cs` | Capstone project | Build a playable game of Blackjack |
+## How to run
 
-Work through them in order. Each example assumes the ones before it.
+Every file is a single C# program written with top-level statements, with no other files and no packages.
 
-## How to run an example
-
-Since .NET 10, you can run a single C# file directly — no project setup needed.
-From a terminal, in this folder (which has no project file):
+**With .NET 10 or newer**, run a file directly:
 
 ```
-dotnet run Ex1.cs
+dotnet run step01_draw_a_card.cs
 ```
 
-The first run compiles and caches; later runs are quick. C# is a *compiled*
-language, so mistakes are caught before anything runs — if the file won't
-build, the compiler prints the file, the line, and an error code (like
-`CS0103`) instead of running.
+**With .NET 8 or 9, or in Visual Studio**, make one console project and reuse it for every step:
 
-> On .NET 9 or earlier, single-file run isn't available. Create a project with
-> `dotnet new console`, paste an example into `Program.cs`, and run `dotnet run`.
+```
+dotnet new console -o BlackjackSession
+```
 
-## How to use this primer
+Then replace everything in `BlackjackSession/Program.cs` with the step you're on, and run `dotnet run` inside that folder. In Visual Studio, create a Console App and paste each step into `Program.cs` the same way.
 
-Reading code is not the same as understanding it. For each example:
+Every file compiles with no warnings on .NET 8, with nullable checking on (the default for new projects).
 
-1. Read the file and **predict what it prints**, before running it.
-2. Run it. Compare the output to your prediction.
-3. Where you were wrong, that gap is the thing worth studying.
-4. Change something — a value, a condition — and predict again.
+**Suit symbols and colour (step 8).** Step 8 shows cards as `K♥` and `7♠`, with hearts and diamonds in red. This works in Windows Terminal, PowerShell, macOS Terminal and the VS Code and Visual Studio consoles. If a student's console shows `?` instead of the symbols, they can set `Card.UseSymbols = false;` near the top of the file to get "K of Hearts" instead.
 
-Breaking the examples on purpose is encouraged. Compiler errors are
-information, and learning to read them early pays off more than anything else
-here.
+## Running the session
 
-## The capstone project
+The steps fit a 90-minute session. If time is short, steps 7 and 8 work well as take-home extensions, because step 6 already plays as many hands of Blackjack as you like.
 
-`Proj.cs` is a guided scaffold for the card game. You're dealt two cards;
-you **hit** to draw another or **stand** to hold. Go over 21 and you bust.
-After you stand, the dealer draws to at least 17, and whoever is closest to 21
-without busting wins.
+| Step | Time | The game gains... | The C# idea that makes it possible |
+|---|---|---|---|
+| 1 | 8 min | two random cards | top-level statements, arrays, `Random`, `var`, `$"..."` |
+| 2 | 12 min | a real deck | `record`, `List<T>`, nested `foreach`, local functions, Fisher-Yates |
+| 3 | 12 min | the value of a hand | switch expressions, `or` patterns, `int.Parse`, `params` |
+| 4 | 12 min | a player who can hit or stand | `while` loops, `Console.ReadLine()`, `string?` and null |
+| 5 | 10 min | a dealer, and a winner | methods returning `bool` and `string`, `&&` `\|\|` `!`, order of checks |
+| 6 | 14 min | tidy code, and play again | classes, `private`/`public`, properties, constructors, `do`-`while` |
+| 7 | 12 min | chips and betting | `enum`, tuples, `int.TryParse` with `out`, integer division, `?:` |
+| 8 | 10 min | the real-game feel | console colour, UTF-8 symbols, `static`, `IReadOnlyList<T>`, named tuples |
 
-Each concept from the examples powers a piece of it:
+### Points to slow down on
 
-- Console I/O (`Ex1`) → ask hit-or-stand and show the table
-- `if`/`switch` (`Ex2`) → read the player's choice
-- Loops (`Ex3`) → keep dealing until a stand or a bust
-- Methods and classes (`Ex4`) → the `Card`, `Deck`, and `Hand` types
-- `List<T>` (`Ex5`) → the deck and each player's hand
+- **Step 1 ends on a problem, on purpose.** Two random picks can give the same card twice. Ask the room what's wrong with that before showing step 2.
+- **Step 2: why Fisher-Yates.** "Swap each card with any random card" looks fair but isn't: some orders come up more often. Fisher-Yates only swaps with positions not yet fixed. It's a good moment to say that "looks random" and "is fair" are different things. Dealing from the end of the list, not the front, is also worth a sentence: removing the last item of a `List` is instant.
+- **Step 3 is the heart of the primer.** Count every Ace as 11, then turn Aces into 1s, one at a time, only while the total is over 21. Work through the examples the step prints: A + 6 is 17, A + 6 + 10 is still 17, and A + A + 9 is 21. Ask why you'd never need to turn an Ace back from 1 to 11.
+- **Step 4: `string?`.** `Console.ReadLine()` returns `null` when input ends, and the compiler makes you deal with it. This is C#'s nullable checking at work, and it prevents the most common crash in the language. Every input loop in the rest of the build handles `null`.
+- **Step 5: order of checks.** In `DecideResult`, the player busting is checked before the dealer busting. If you bust, you lose, whatever the dealer has. Ask what goes wrong if the two checks are swapped.
+- **Step 6: same game, better code.** Run step 5 and step 6 side by side: the first hand is identical, because the deck is built and shuffled the same way. That's the point of a refactor: the behaviour doesn't change, but now `Deck` and `Hand` protect their own data, and playing again is easy.
+- **Step 7: integer division.** `bet * 3 / 2` with a bet of 5 pays 7, not 7.5, because every value is an `int`. Real casinos round down too.
+- **Step 8: colour has to be written in pieces.** A single `WriteLine` can't be half red, so `ShowHand` writes card by card, setting and resetting the colour around each red card.
 
-The scaffold hands you the `Card` and `Deck` classes and the deal-and-play loop
-already wired, so your effort goes into the interesting part: computing a
-hand's total. The tricky bit — an Ace counts as 11 *or* 1, whichever avoids a
-bust — is spelled out as a hint in the file. Build one piece at a time.
+### A note on the fixed seed
 
-## Errors you will probably hit
+Steps 1 to 7 use `new Random(2026)`, so every run deals the same cards, which makes demonstrations predictable. From step 4 on, the first hand deals you the 9 of Spades and 7 of Clubs, a total of 16, with the dealer showing the 2 of Hearts. Hitting draws the 5 of Clubs for 21. From step 5 on, you can play it out: **standing loses** (the dealer draws to 17), and **hitting gives a push**, because the dealer happens to draw to 21 as well. That makes a good "should you hit on 16?" discussion. Step 8 drops the seed, so every game is different.
 
-**`; expected` (`CS1002`)** — C# statements end in a semicolon; you left one
-off.
+A seeded `System.Random` should give the same sequence on any modern version of .NET, so students should see the same cards you do. If a student's cards differ, the lesson still works; only the demonstration hand changes.
 
-**`CS0103: The name 'x' does not exist`** — a typo, or you used a variable
-before declaring it. C# is case-sensitive, so `Score` and `score` are two
-different names.
+## Rules used
 
-**Integer division surprises** — `7 / 2` is `3`, not `3.5`, because both sides
-are whole numbers. Cast one to `double` first: `(double)7 / 2`. (This is the
-`Ex2` lesson.)
+The game uses common casino rules, simplified for teaching: one deck, reshuffled when fewer than 15 cards remain; the dealer stands on all 17s; blackjack pays 3 to 2 (rounded down to whole chips); the dealer checks for blackjack before the player acts; doubling down is allowed on any first two cards. There's no splitting or insurance; both are stretch goals.
 
-**`CS0163: control cannot fall through`** — a `switch` case is missing its
-`break`. Every case needs one.
+## Stretch goals for students
 
-**`NullReferenceException`** — you used something that was `null`, often the
-result of `Console.ReadLine()` when there's no input. That's why the examples
-store it in a `string?`.
+These are listed roughly from easiest to hardest.
 
-## Getting help
-
-Bring your code — working or broken — to a Coding and Programming (C&P)
-appointment or drop-in. Book on [[QuadC](https://ontariotech.quadc.io)] or email [[benjamin.fedoruk@ontariotechu.ca](mailto://benjamin.fedoruk@ontariotechu.ca)].
-Drop-in times for Coding and Programming Study Hall are posted [[at this link](https://docs.google.com/spreadsheets/d/1HoCmjlVqAKp0YtidoM_r6wVRqoinUT5GJ64THxeA5SE/edit?gid=0#gid=0)].
-
-## About
-
-This primer is part of the Coding and Programming (C&P) Primers series from the
-Teaching and Learning Centre at Ontario Tech University. Written by
-Benjamin D. Fedoruk, Subject Specialist in Mathematics and Coding &
-Programming.
+1. **A hint.** Before each decision, print a suggestion: hit below 12, stand on 17 or more, and so on. Then look up a full "basic strategy" chart and use the dealer's visible card as well.
+2. **Dealer hits soft 17.** Many casinos make the dealer hit A + 6. Add a `Hand.IsSoft` property and a setting for this rule.
+3. **A shoe.** Real casinos deal from six decks shuffled together. Let `Deck` take the number of decks in its constructor.
+4. **Insurance.** When the dealer shows an Ace, offer a side bet of half the original bet that pays 2 to 1 if the dealer has blackjack.
+5. **Save the bankroll.** Write the player's chips and stats to a file with `System.IO.File`, and load them next time.
+6. **Splitting pairs.** If the first two cards have the same rank, let the player split them into two hands with a bet each. This means a player can have more than one `Hand`, which changes `PlayRound` quite a bit.
+7. **Simulate a million hands.** Write a computer player that follows a fixed strategy and plays a million hands without printing them. How much does the house win per 100 chips bet? (With good strategy, it should be under 1 chip.)
